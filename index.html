@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- ============================================================
+       SEO — Title e Meta Description
+       ============================================================ -->
+  <title>BMS Service | Infraestrutura de TI, Wi-Fi Corporativo, Service Desk e IA para Empresas</title>
+  <meta name="description" content="Infraestrutura de TI, cabeamento estruturado, fibra óptica, rede Wi-Fi corporativa, service desk, CFTV, controle de acesso, desenvolvimento de software e inteligência artificial para empresas. Fale com a BMS Service.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://bmsservice.com.br/">
+
+  <!-- Open Graph (compartilhamento em redes sociais e WhatsApp) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="BMS Service | Tecnologia que sustenta a operação e facilita a vida das pessoas no trabalho">
+  <meta property="og:description" content="Da infraestrutura física à inteligência artificial: estabilidade, performance, mobilidade e monitoramento para a sua empresa.">
+  <meta property="og:url" content="https://bmsservice.com.br/">
+  <meta property="og:locale" content="pt_BR">
+  <!-- TODO: inserir imagem OG real (1200x630px) quando disponível -->
+  <!-- <meta property="og:image" content="https://bmsservice.com.br/assets/og-image.jpg"> -->
+
+  <!-- Tipografia: Instrument Sans (títulos) + Inter (textos) — grotesca neutra e sofisticada, no espírito da CiscoSans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- CDN das libs de movimento da v2 (GSAP/ScrollTrigger/Lenis), carregadas com defer -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+
+  <link rel="stylesheet" href="css/styles.css">
+
+  <!-- Dados estruturados (Schema.org) para SEO local e institucional -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ITService",
+    "name": "BMS Service",
+    "url": "https://bmsservice.com.br/",
+    "email": "comercial@bmsservice.com.br",
+    "telephone": "+55-21-3040-0005",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Av. das Américas, 19005 - Barra da Tijuca",
+      "addressLocality": "Rio de Janeiro",
+      "addressRegion": "RJ",
+      "addressCountry": "BR"
+    },
+    "description": "Empresa de tecnologia especializada em infraestrutura de TI, cabeamento estruturado, fibra óptica, redes Wi-Fi corporativas, service desk, CFTV, controle de acesso, desenvolvimento de software e inteligência artificial.",
+    "areaServed": "BR",
+    "sameAs": ["https://www.instagram.com/bmsservice.oficial/"]
+  }
+  </script>
+</head>
+<body>
+
+<!-- ============================================================
+     PRELOADER DE MARCA (v2) — logo da BMS com fade curto enquanto o
+     hero carrega. Some no evento load (mín. ~0,3s), com teto rígido de
+     ~1,2s e fallback puro em CSS caso o JS falhe. Em prefers-reduced-motion
+     é ocultado por CSS (não aparece). Marcação decorativa (aria-hidden).
+     ============================================================ -->
+<div class="preloader" id="preloader" aria-hidden="true">
+  <img src="assets/img/logo-bms-branco.png" alt="" class="preloader__logo" width="651" height="220">
+</div>
+
+<!-- ============================================================
+     HEADER — fixo, com navegação e CTA principal
+     ============================================================ -->
+<header class="header" id="topo">
+  <div class="container header__inner">
+    <!-- Logo oficial da BMS Service: versão branca sobre o vídeo (topo),
+         versão colorida quando o header ganha fundo ao rolar -->
+    <a href="#topo" class="logo" aria-label="BMS Service - Início">
+      <img src="assets/img/logo-bms.png" alt="BMS Service" width="280" height="95" class="logo__img logo__img--color">
+      <img src="assets/img/logo-bms-branco.png" alt="" aria-hidden="true" width="651" height="220" class="logo__img logo__img--white">
+    </a>
+
+    <nav class="nav" id="menu-principal" aria-label="Navegação principal">
+      <ul class="nav__list">
+        <li><a href="#solucoes" class="nav__link">Soluções</a></li>
+        <li><a href="#metodologia" class="nav__link">Metodologia</a></li>
+        <li><a href="#projetos" class="nav__link">Projetos</a></li>
+        <li><a href="#software-ia" class="nav__link">Software e IA</a></li>
+        <li><a href="#cases" class="nav__link">Cases</a></li>
+        <li><a href="#depoimentos" class="nav__link">Depoimentos</a></li>
+        <li><a href="#contato" class="nav__link">Contato</a></li>
+      </ul>
+    </nav>
+
+    <a href="#contato" class="btn btn--primary header__cta">Fale com um especialista</a>
+
+    <button class="nav-toggle" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menu de navegação">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main>
+
+  <!-- ============================================================
+       HERO — vídeo institucional em tela cheia como plano de fundo,
+       com headline sobreposta (modelo Satisloh: vídeo do YouTube
+       replicado como background da primeira dobra).
+
+       O vídeo abaixo é o institucional atual da BMS (mesmo do site atual).
+       QUANDO HOUVER VÍDEO NOVO, basta trocar o ID "qPpNBe-Eg44" nas duas
+       posições da URL do iframe. Alternativa com melhor performance
+       (vídeo hospedado localmente):
+       <video class="hero__iframe" autoplay muted loop playsinline preload="metadata"
+              poster="assets/img/video-poster.jpg">
+         <source src="assets/video/institucional.mp4" type="video/mp4">
+       </video>
+       ============================================================ -->
+  <section class="hero" aria-labelledby="hero-titulo">
+    <div class="hero__media" aria-hidden="true">
+      <div class="hero__media-placeholder"></div>
+      <!-- enablejsapi=1 permite ao main.js desligar as legendas automáticas
+           (o YouTube liga closed captions sozinho em vídeos mudos) -->
+      <iframe class="hero__iframe" id="hero-video"
+        src="https://www.youtube-nocookie.com/embed/qPpNBe-Eg44?autoplay=1&amp;mute=1&amp;start=9&amp;loop=1&amp;playlist=qPpNBe-Eg44&amp;controls=0&amp;rel=0&amp;playsinline=1&amp;modestbranding=1&amp;enablejsapi=1&amp;cc_load_policy=0&amp;fs=0&amp;disablekb=1&amp;iv_load_policy=3"
+        title="Vídeo institucional BMS Service"
+        allow="autoplay; encrypted-media" allowfullscreen loading="eager" tabindex="-1"></iframe>
+    </div>
+    <div class="hero__overlay" aria-hidden="true"></div>
+
+    <div class="container hero__inner">
+      <div class="hero__content">
+        <p class="hero__tag">Infraestrutura de TI &bull; Sustentação &bull; Software e IA</p>
+        <h1 id="hero-titulo" class="hero__title">
+          Tecnologia que sustenta a operação e <span class="hl">facilita a vida das pessoas</span> no trabalho.
+        </h1>
+        <p class="hero__subtitle">
+          Da infraestrutura física à inteligência artificial: estabilidade, segurança
+          e mobilidade para a sua empresa operar sem interrupções.
+        </p>
+        <div class="hero__actions">
+          <a href="#contato" class="btn btn--primary btn--lg">Fale com um especialista</a>
+          <a href="#solucoes" class="btn btn--ghost btn--lg">Conheça nossas soluções</a>
+        </div>
+      </div>
+    </div>
+
+    <a href="#quem-somos" class="hero__scroll" aria-label="Rolar para a próxima seção">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </section>
+
+  <!-- ============================================================
+       QUEM É A BMS SERVICE — institucional + números
+       ============================================================ -->
+  <section class="section about" id="quem-somos" aria-labelledby="about-titulo">
+    <div class="container about__inner">
+      <div class="about__content">
+        <p class="section__eyebrow">Quem é a BMS Service</p>
+        <h2 id="about-titulo" class="section__title">Uma parceira estratégica entre a infraestrutura física e a inteligência digital</h2>
+        <p>
+          A BMS Service é uma empresa de tecnologia especializada em infraestrutura de TI, conectividade,
+          suporte técnico, segurança eletrônica, desenvolvimento de software e inteligência artificial.
+        </p>
+        <p>
+          Ao longo de sua trajetória, a BMS consolidou sua atuação como parceira de empresas que precisam
+          de ambientes tecnológicos mais estáveis, seguros e produtivos. Mais do que executar serviços técnicos,
+          a BMS transforma a tecnologia em uma base confiável para a operação do negócio — com continuidade,
+          monitoramento e evolução constante.
+        </p>
+      </div>
+      <div class="about__media">
+        <!-- Foto real utilizada no site atual da BMS. TODO: substituir por foto própria da equipe/operação quando houver material novo -->
+        <img src="assets/img/svc-cabeamento.png" alt="Técnico organizando cabeamento estruturado em rack de rede" loading="lazy" width="354" height="245" class="about__photo">
+      </div>
+      <div class="about__stats" role="list">
+        <div class="stat" role="listitem">
+          <span class="stat__number" data-count="10">+10</span>
+          <span class="stat__label">anos de história</span>
+        </div>
+        <div class="stat" role="listitem">
+          <span class="stat__number" data-count="100">+100</span>
+          <span class="stat__label">empresas atendidas</span>
+        </div>
+        <div class="stat" role="listitem">
+          <span class="stat__number" data-count="10000">+10.000</span>
+          <span class="stat__label">pessoas impactadas</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FAIXA DE LOGOS DE CLIENTES — uma só cor via filtro grayscale (estilo Cisco)
+       Logos obtidas de fontes públicas (Wikimedia Commons e sites das
+       próprias empresas). TODO: validar com a BMS a lista final de
+       clientes exibidos e, se possível, substituir por arquivos oficiais
+       fornecidos pelos próprios clientes.
+       ============================================================ -->
+  <section class="clients" aria-label="Empresas atendidas pela BMS Service">
+    <p class="clients__label">Empresas que confiam na BMS</p>
+    <!-- Carrossel contínuo (marquee): a lista é duplicada para o loop ser
+         perfeito; a segunda metade fica oculta de leitores de tela.
+         Passa o mouse para pausar. Logos com a classe "inv" são originalmente
+         brancas e ganham inversão via CSS para aparecerem na faixa clara. -->
+    <div class="clients__viewport">
+      <ul class="clients__track" role="list">
+        <li><img src="assets/img/clientes/logo-ambev.png" alt="Ambev" loading="lazy" height="36"></li>
+        <li><img src="assets/img/clientes/logo-tim.png" alt="TIM" loading="lazy" height="36"></li>
+        <li><img src="assets/img/clientes/logo-petrobras.png" alt="Petrobras" loading="lazy" height="36"></li>
+        <li><img src="assets/img/clientes/logo-globo.png" alt="Globo" loading="lazy" height="36"></li>
+        <li><img src="assets/img/clientes/logo-roche.png" alt="Roche" loading="lazy" height="36"></li>
+        <li><img src="assets/img/clientes/logo-ge.png" alt="GE" loading="lazy" height="36"></li>
+        <li><img src="assets/img/clientes/logo-unimed.png" alt="Unimed" loading="lazy" height="36"></li>
+        <li><img src="assets/img/clientes/logo-biomanguinhos.png" alt="Bio-Manguinhos / Fiocruz" loading="lazy" height="36"></li>
+        <li><img src="assets/img/clientes/logo-supervia.png" alt="SuperVia" loading="lazy" height="36"></li>
+        <li><img src="assets/img/clientes/logo-csn.png" alt="CSN - Companhia Siderúrgica Nacional" loading="lazy" height="36" class="inv"></li>
+        <li><img src="assets/img/clientes/logo-granado.svg" alt="Granado" loading="lazy" height="36"></li>
+        <li><img src="assets/img/clientes/logo-firjan.png" alt="Firjan" loading="lazy" height="36"></li>
+        <li><img src="assets/img/clientes/logo-mpf.png" alt="Ministério Público Federal" loading="lazy" height="36"></li>
+        <li><img src="assets/img/clientes/logo-irko.png" alt="IRKO" loading="lazy" height="36"></li>
+        <li><img src="assets/img/clientes/logo-acrj.png" alt="ACRJ - Associação Comercial do Rio de Janeiro" loading="lazy" height="36"></li>
+        <!-- Cópia para o loop contínuo (não é lida por leitores de tela) -->
+        <li aria-hidden="true"><img src="assets/img/clientes/logo-ambev.png" alt="" loading="lazy" height="36"></li>
+        <li aria-hidden="true"><img src="assets/img/clientes/logo-tim.png" alt="" loading="lazy" height="36"></li>
+        <li aria-hidden="true"><img src="assets/img/clientes/logo-petrobras.png" alt="" loading="lazy" height="36"></li>
+        <li aria-hidden="true"><img src="assets/img/clientes/logo-globo.png" alt="" loading="lazy" height="36"></li>
+        <li aria-hidden="true"><img src="assets/img/clientes/logo-roche.png" alt="" loading="lazy" height="36"></li>
+        <li aria-hidden="true"><img src="assets/img/clientes/logo-ge.png" alt="" loading="lazy" height="36"></li>
+        <li aria-hidden="true"><img src="assets/img/clientes/logo-unimed.png" alt="" loading="lazy" height="36"></li>
+        <li aria-hidden="true"><img src="assets/img/clientes/logo-biomanguinhos.png" alt="" loading="lazy" height="36"></li>
+        <li aria-hidden="true"><img src="assets/img/clientes/logo-supervia.png" alt="" loading="lazy" height="36"></li>
+        <li aria-hidden="true"><img src="assets/img/clientes/logo-csn.png" alt="" loading="lazy" height="36" class="inv"></li>
+        <li aria-hidden="true"><img src="assets/img/clientes/logo-granado.svg" alt="" loading="lazy" height="36"></li>
+        <li aria-hidden="true"><img src="assets/img/clientes/logo-firjan.png" alt="" loading="lazy" height="36"></li>
+        <li aria-hidden="true"><img src="assets/img/clientes/logo-mpf.png" alt="" loading="lazy" height="36"></li>
+        <li aria-hidden="true"><img src="assets/img/clientes/logo-irko.png" alt="" loading="lazy" height="36"></li>
+        <li aria-hidden="true"><img src="assets/img/clientes/logo-acrj.png" alt="" loading="lazy" height="36"></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       TRÊS NÍVEIS DE ATUAÇÃO — Soluções
+       ============================================================ -->
+  <section class="section section--gray levels" id="solucoes" aria-labelledby="solucoes-titulo">
+    <div class="container">
+      <p class="section__eyebrow">Soluções</p>
+      <h2 id="solucoes-titulo" class="section__title">Três níveis de atuação, uma única responsável pela sua tecnologia</h2>
+      <p class="section__lead">
+        Da camada física da rede à inteligência artificial aplicada ao negócio,
+        a BMS cobre todo o ciclo de vida do ambiente tecnológico da sua empresa.
+      </p>
+
+      <div class="cards-3">
+        <!-- Nível 1 -->
+        <article class="card level-card">
+          <div class="level-card__icon level-card__icon--blue" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 4h16v6H4V4zm0 10h16v6H4v-6z" stroke="currentColor" stroke-width="1.8"/><circle cx="7" cy="7" r="1" fill="currentColor"/><circle cx="7" cy="17" r="1" fill="currentColor"/></svg>
+          </div>
+          <h3 class="card__title">Infraestrutura corporativa e industrial</h3>
+          <p class="card__text">
+            A base física que sustenta toda a operação: projetos de camada 1 executados com
+            planejamento, padronização e documentação.
+          </p>
+          <ul class="card__list">
+            <li>Cabeamento estruturado</li>
+            <li>Fibra óptica</li>
+            <li>Infraestrutura física de rede</li>
+            <li>CFTV e segurança eletrônica</li>
+            <li>Controle de acesso e catracas</li>
+          </ul>
+          <p class="card__benefit">Benefício: menos falhas, menos paradas e uma estrutura pronta para crescer.</p>
+          <a href="#contato" class="btn btn--outline card__cta">Planejar minha infraestrutura</a>
+        </article>
+
+        <!-- Nível 2 -->
+        <article class="card level-card">
+          <div class="level-card__icon level-card__icon--green" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3C7 3 3.7 5.6 2 8c1.7 2.4 5 5 10 5s8.3-2.6 10-5c-1.7-2.4-5-5-10-5z" stroke="currentColor" stroke-width="1.8"/><path d="M8 17h8M10 21h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </div>
+          <h3 class="card__title">Gerenciamento e sustentação de TI</h3>
+          <p class="card__text">
+            Operação contínua do seu ambiente: suporte, monitoramento e redes corporativas
+            gerenciadas por especialistas — incluindo redes Wi-Fi que hoje substituem grande parte
+            da dependência do cabeamento tradicional.
+          </p>
+          <ul class="card__list">
+            <li>Service Desk e suporte técnico especializado</li>
+            <li>Gerenciamento de switches e UTM/firewalls</li>
+            <li>Redes Wi-Fi corporativas e networking</li>
+            <li>Monitoramento e sustentação de ambientes</li>
+          </ul>
+          <p class="card__benefit">Benefício: continuidade, segurança e performance no dia a dia da operação.</p>
+          <a href="#contato" class="btn btn--outline card__cta">Sustentar meu ambiente de TI</a>
+        </article>
+
+        <!-- Nível 3 -->
+        <article class="card level-card">
+          <div class="level-card__icon level-card__icon--navy" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M7 8l3 3-3 3M12 14h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3 class="card__title">Software e inteligência artificial</h3>
+          <p class="card__text">
+            Soluções digitais para reduzir tarefas manuais, integrar sistemas e aplicar IA
+            de forma prática, conectada à realidade do seu negócio.
+          </p>
+          <ul class="card__list">
+            <li>Sistemas personalizados e portais internos</li>
+            <li>Automação de processos e integrações</li>
+            <li>Chatbots e assistentes virtuais</li>
+            <li>IA aplicada a atendimento, gestão e documentos</li>
+          </ul>
+          <p class="card__benefit">Benefício: mais produtividade e menos tempo perdido com processos repetitivos.</p>
+          <a href="#contato" class="btn btn--outline card__cta">Automatizar meus processos</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       METODOLOGIA BMS — 4 pilares para pequenos e médios negócios
+       ============================================================ -->
+  <section class="section method" id="metodologia" aria-labelledby="metodologia-titulo">
+    <div class="container">
+      <p class="section__eyebrow">Para pequenos e médios negócios</p>
+      <h2 id="metodologia-titulo" class="section__title">Metodologia BMS: quatro pilares para uma TI que funciona</h2>
+      <p class="section__lead">
+        Sua empresa não precisa de uma equipe interna de TI para ter tecnologia confiável.
+        A metodologia BMS diagnostica, corrige e evolui o seu ambiente com base em quatro pilares.
+      </p>
+
+      <div class="cards-4">
+        <article class="card pillar">
+          <span class="pillar__number" aria-hidden="true">01</span>
+          <h3 class="card__title">Estabilidade</h3>
+          <p class="card__text">
+            Análise e correção da camada 1: cabos, conectores, pontos de rede, fibra óptica,
+            racks e organização física. Uma base técnica confiável reduz falhas, lentidão e interrupções.
+          </p>
+        </article>
+        <article class="card pillar">
+          <span class="pillar__number" aria-hidden="true">02</span>
+          <h3 class="card__title">Performance</h3>
+          <p class="card__text">
+            Monitoramento preditivo de estações de trabalho, hardware, software e atualizações.
+            Atuação preventiva para evitar paradas previsíveis e manter o desempenho das equipes.
+          </p>
+        </article>
+        <article class="card pillar">
+          <span class="pillar__number" aria-hidden="true">03</span>
+          <h3 class="card__title">Mobilidade</h3>
+          <p class="card__text">
+            Wi-Fi corporativo estável, seguro e veloz; acesso remoto; documentos e sistemas
+            disponíveis de qualquer lugar. Liberdade para trabalhar dentro e fora da empresa.
+          </p>
+        </article>
+        <article class="card pillar">
+          <span class="pillar__number" aria-hidden="true">04</span>
+          <h3 class="card__title">Monitoramento</h3>
+          <p class="card__text">
+            CFTV, controle de acesso e registros de entrada e saída. Visibilidade sobre o ambiente
+            físico para apoiar gestão, prevenção, segurança e auditoria.
+          </p>
+        </article>
+      </div>
+
+      <div class="method__cta">
+        <a href="#contato" class="btn btn--primary">Solicitar diagnóstico do meu ambiente</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PROJETOS CORPORATIVOS — médias e grandes empresas
+       ============================================================ -->
+  <section class="section section--navy projects" id="projetos" aria-labelledby="projetos-titulo">
+    <div class="container">
+      <p class="section__eyebrow section__eyebrow--light">Para empresas de médio e grande porte</p>
+      <h2 id="projetos-titulo" class="section__title section__title--light">Projetos especializados com execução estruturada e documentação técnica</h2>
+      <p class="section__lead section__lead--light">
+        Ambientes maiores exigem planejamento, padronização e um fornecedor que assume responsabilidade
+        do projeto à sustentação. A BMS executa:
+      </p>
+
+      <div class="projects__layout">
+        <ul class="projects__grid" role="list">
+          <li class="project-item">Cabeamento estruturado</li>
+          <li class="project-item">Projetos de fibra óptica</li>
+          <li class="project-item">CFTV corporativo e industrial</li>
+          <li class="project-item">Controle de acesso e catracas</li>
+          <li class="project-item">Redes Wi-Fi de grande porte</li>
+          <li class="project-item">Networking e switching</li>
+          <li class="project-item">Equipamentos para data center</li>
+          <li class="project-item">Racks e salas técnicas</li>
+          <li class="project-item">Service Desk e sustentação de TI</li>
+          <li class="project-item">Documentação técnica</li>
+        </ul>
+        <!-- Foto real do site atual. TODO: substituir por foto de projeto executado pela BMS quando houver -->
+        <img src="assets/img/svc-seguranca.png" alt="Operador em central de monitoramento com múltiplas telas de CFTV" loading="lazy" width="356" height="245" class="projects__photo">
+      </div>
+
+      <div class="projects__cta">
+        <a href="#contato" class="btn btn--green">Falar sobre um projeto</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SOFTWARE E IA
+       ============================================================ -->
+  <section class="section software" id="software-ia" aria-labelledby="software-titulo">
+    <div class="container software__inner">
+      <div class="software__content">
+        <p class="section__eyebrow">Software e inteligência artificial</p>
+        <h2 id="software-titulo" class="section__title">Menos tarefas manuais. Mais tempo para o que importa.</h2>
+        <p>
+          A frente de desenvolvimento de software e IA da BMS existe para facilitar a vida das pessoas
+          no ambiente de trabalho: automatizar processos, organizar informações e aplicar
+          inteligência artificial de forma prática — sem promessas vazias.
+        </p>
+        <ul class="check-list">
+          <li>Desenvolvimento de sistemas personalizados</li>
+          <li>Automação de processos e fluxos internos</li>
+          <li>Chatbots e assistentes virtuais</li>
+          <li>Integração entre sistemas e ferramentas</li>
+          <li>IA aplicada a atendimento, gestão e análise de documentos</li>
+        </ul>
+        <a href="#contato" class="btn btn--primary">Conversar sobre automação e IA</a>
+      </div>
+
+      <!-- Foto real do site atual + cartão de chat ilustrativo.
+           TODO: substituir por screenshot de sistema próprio ou foto da equipe de desenvolvimento quando houver -->
+      <div class="software__visual">
+        <img src="assets/img/svc-servicedesk.png" alt="Profissional em escritório moderno acompanhando painéis de indicadores" loading="lazy" width="356" height="245" class="software__photo">
+        <div class="mock-chat mock-chat--float" aria-hidden="true">
+          <div class="mock-chat__bubble mock-chat__bubble--bot">Olá! Sou o assistente virtual. Como posso ajudar?</div>
+          <div class="mock-chat__bubble mock-chat__bubble--user">Preciso da 2ª via da fatura.</div>
+          <div class="mock-chat__bubble mock-chat__bubble--bot">Encontrei aqui. Enviando agora ✓</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       DORES E SOLUÇÕES
+       ============================================================ -->
+  <section class="section section--gray pains" id="dores" aria-labelledby="dores-titulo">
+    <div class="container">
+      <p class="section__eyebrow">Dores e soluções</p>
+      <h2 id="dores-titulo" class="section__title">Se algum destes problemas é rotina na sua empresa, a BMS resolve</h2>
+
+      <div class="pains__grid">
+        <article class="pain-card">
+          <h3 class="pain-card__pain">Instabilidade de rede</h3>
+          <p class="pain-card__solution">Diagnóstico da camada física e correção estrutural de cabeamento, fibra e conexões.</p>
+        </article>
+        <article class="pain-card">
+          <h3 class="pain-card__pain">Lentidão constante</h3>
+          <p class="pain-card__solution">Monitoramento de performance de estações, rede e servidores com atuação preventiva.</p>
+        </article>
+        <article class="pain-card">
+          <h3 class="pain-card__pain">Interrupções na operação</h3>
+          <p class="pain-card__solution">Sustentação contínua do ambiente com gestão de switches, firewalls e redes.</p>
+        </article>
+        <article class="pain-card">
+          <h3 class="pain-card__pain">Falta de mobilidade</h3>
+          <p class="pain-card__solution">Wi-Fi corporativo estável e seguro, acesso remoto e sistemas disponíveis de qualquer lugar.</p>
+        </article>
+        <article class="pain-card">
+          <h3 class="pain-card__pain">Falhas de segurança</h3>
+          <p class="pain-card__solution">CFTV, controle de acesso, firewalls UTM e boas práticas de proteção do ambiente.</p>
+        </article>
+        <article class="pain-card">
+          <h3 class="pain-card__pain">TI reativa, que só apaga incêndio</h3>
+          <p class="pain-card__solution">Service Desk estruturado com monitoramento preditivo e rotina preventiva.</p>
+        </article>
+        <article class="pain-card">
+          <h3 class="pain-card__pain">Processos manuais e repetitivos</h3>
+          <p class="pain-card__solution">Automação, integrações entre sistemas e IA aplicada às rotinas do negócio.</p>
+        </article>
+        <article class="pain-card">
+          <h3 class="pain-card__pain">Falta de visibilidade sobre o ambiente</h3>
+          <p class="pain-card__solution">Monitoramento de TI e do ambiente físico, com registros, indicadores e alertas.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CASES DE SUCESSO
+       ============================================================ -->
+  <section class="section cases" id="cases" aria-labelledby="cases-titulo">
+    <div class="container">
+      <p class="section__eyebrow">Cases de sucesso</p>
+      <h2 id="cases-titulo" class="section__title">Empresas que confiam sua operação à BMS</h2>
+
+      <!-- Destaque: Wi-Fi corporativo (PRONEP, IRKO e ACRJ) -->
+      <article class="case-featured">
+        <div class="case-featured__badge">Destaque &bull; Redes Wi-Fi corporativas</div>
+        <h3 class="case-featured__title">PRONEP, IRKO e ACRJ: mobilidade com estabilidade</h3>
+        <p>
+          Com a evolução das tecnologias wireless, muitas empresas já substituem grande parte da
+          dependência do cabeamento estruturado por redes Wi-Fi corporativas robustas e seguras.
+          A BMS aplicou esse modelo em clientes como PRONEP, IRKO e ACRJ — a Associação Comercial
+          do Estado do Rio de Janeiro — em ambientes que suportam mais de 500 colaboradores,
+          com estabilidade, mobilidade e baixo índice de incidentes operacionais.
+        </p>
+      </article>
+
+      <div class="cases__grid">
+        <!-- Cases do site atual da BMS, com as fotos já usadas hoje pela empresa -->
+        <article class="card case-card">
+          <img src="assets/img/case-ambev.png" alt="Silos da fábrica da Ambev no Rio de Janeiro" loading="lazy" width="348" height="345" class="case-card__photo">
+          <div class="case-card__body">
+            <h3 class="case-card__client">Ambev</h3>
+            <span class="case-card__tag">Redes wireless</span>
+          </div>
+          <p class="card__text">Sistema de comunicação wireless outdoor ponto-a-ponto no Rio de Janeiro.</p>
+        </article>
+        <article class="card case-card">
+          <img src="assets/img/case-bio.png" alt="Complexo industrial de Bio-Manguinhos, Fiocruz" loading="lazy" width="348" height="345" class="case-card__photo">
+          <div class="case-card__body">
+            <h3 class="case-card__client">Bio-Manguinhos / Fiocruz</h3>
+            <span class="case-card__tag">Cabeamento estruturado</span>
+          </div>
+          <p class="card__text">Implantação de rede local com 1.200 pontos de cabeamento Cat6 por ano desde 2018.</p>
+        </article>
+        <article class="card case-card">
+          <img src="assets/img/case-supervia.png" alt="Pátio ferroviário da SuperVia com trens estacionados" loading="lazy" width="348" height="345" class="case-card__photo">
+          <div class="case-card__body">
+            <h3 class="case-card__client">SuperVia</h3>
+            <span class="case-card__tag">Data center</span>
+          </div>
+          <p class="card__text">Auditoria de data center para o ambiente de monitoramento ferroviário.</p>
+        </article>
+        <article class="card case-card">
+          <img src="assets/img/case-tim.png" alt="Fachada de loja da TIM com letreiro da marca" loading="lazy" width="348" height="345" class="case-card__photo">
+          <div class="case-card__body">
+            <h3 class="case-card__client">TIM</h3>
+            <span class="case-card__tag">Data center</span>
+          </div>
+          <p class="card__text">Implantação de comutação de consoles e PDUs em data centers.</p>
+        </article>
+        <article class="card case-card">
+          <img src="assets/img/case-bombeiro.png" alt="Caminhão do Corpo de Bombeiros do Rio de Janeiro" loading="lazy" width="348" height="345" class="case-card__photo">
+          <div class="case-card__body">
+            <h3 class="case-card__client">CBMERJ</h3>
+            <span class="case-card__tag">Outsourcing</span>
+          </div>
+          <p class="card__text">Outsourcing informatizado para 60.000 beneficiários.</p>
+        </article>
+        <article class="card case-card">
+          <img src="assets/img/case-roche.png" alt="Fachada de prédio da Roche com o logotipo da marca" loading="lazy" width="348" height="345" class="case-card__photo">
+          <div class="case-card__body">
+            <h3 class="case-card__client">Roche</h3>
+            <span class="case-card__tag">Infraestrutura industrial</span>
+          </div>
+          <p class="card__text">Soluções de dados, voz e imagem em plantas industriais.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       DEPOIMENTOS — grid preparado para 3 a 6 vídeos futuros
+       ============================================================ -->
+  <section class="section section--gray testimonials" id="depoimentos" aria-labelledby="depoimentos-titulo">
+    <div class="container">
+      <p class="section__eyebrow">Depoimentos</p>
+      <h2 id="depoimentos-titulo" class="section__title">Quem trabalha com a BMS, recomenda</h2>
+
+      <!-- Carrossel "coverflow": o vídeo central cresce e os demais recuam
+           em 3D pelos lados (como um círculo). Serão 5 depoimentos.
+           TODO: substituir cada .video-placeholder pelo embed/<video> do
+           depoimento quando os vídeos existirem. O JS (js/motion.js) ativa o
+           modo carrossel; sem JS/movimento reduzido, vira um grid simples. -->
+      <div class="coverflow" tabindex="0" aria-roledescription="carrossel" aria-label="Depoimentos em vídeo de clientes">
+        <div class="coverflow__stage">
+          <div class="coverflow__item">
+            <div class="video-placeholder" role="img" aria-label="Espaço reservado para vídeo de depoimento de cliente">
+              <div class="video-placeholder__icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 5v14l11-7L8 5z" fill="currentColor"/></svg>
+              </div>
+              <p class="video-placeholder__text">Depoimentos de clientes<span>vídeos em breve</span></p>
+            </div>
+          </div>
+          <div class="coverflow__item">
+            <div class="video-placeholder" role="img" aria-label="Espaço reservado para vídeo de depoimento de cliente">
+              <div class="video-placeholder__icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 5v14l11-7L8 5z" fill="currentColor"/></svg>
+              </div>
+              <p class="video-placeholder__text">Depoimentos de clientes<span>vídeos em breve</span></p>
+            </div>
+          </div>
+          <div class="coverflow__item">
+            <div class="video-placeholder" role="img" aria-label="Espaço reservado para vídeo de depoimento de cliente">
+              <div class="video-placeholder__icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 5v14l11-7L8 5z" fill="currentColor"/></svg>
+              </div>
+              <p class="video-placeholder__text">Depoimentos de clientes<span>vídeos em breve</span></p>
+            </div>
+          </div>
+          <div class="coverflow__item">
+            <div class="video-placeholder" role="img" aria-label="Espaço reservado para vídeo de depoimento de cliente">
+              <div class="video-placeholder__icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 5v14l11-7L8 5z" fill="currentColor"/></svg>
+              </div>
+              <p class="video-placeholder__text">Depoimentos de clientes<span>vídeos em breve</span></p>
+            </div>
+          </div>
+          <div class="coverflow__item">
+            <div class="video-placeholder" role="img" aria-label="Espaço reservado para vídeo de depoimento de cliente">
+              <div class="video-placeholder__icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 5v14l11-7L8 5z" fill="currentColor"/></svg>
+              </div>
+              <p class="video-placeholder__text">Depoimentos de clientes<span>vídeos em breve</span></p>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="coverflow__arrow coverflow__arrow--prev" aria-label="Depoimento anterior">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button type="button" class="coverflow__arrow coverflow__arrow--next" aria-label="Próximo depoimento">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CTA FINAL
+       ============================================================ -->
+  <section class="section cta-final" id="contato" aria-labelledby="cta-titulo">
+    <div class="container cta-final__inner">
+      <h2 id="cta-titulo" class="cta-final__title">Sua operação merece uma tecnologia que <span class="hl">não para</span>.</h2>
+      <p class="cta-final__text">
+        Converse com a BMS e descubra o que está limitando a estabilidade, a segurança
+        e a produtividade da sua empresa.
+      </p>
+      <div class="cta-final__actions">
+        <!-- TODO: apontar para formulário, e-mail ou WhatsApp conforme estratégia de conversão -->
+        <a href="https://wa.me/552130400005?text=Ol%C3%A1%2C%20quero%20falar%20com%20a%20BMS%20Service."
+           class="btn btn--green btn--lg" target="_blank" rel="noopener">Fale com a BMS</a>
+        <a href="mailto:comercial@bmsservice.com.br?subject=Solicita%C3%A7%C3%A3o%20de%20diagn%C3%B3stico"
+           class="btn btn--ghost btn--lg">Solicitar diagnóstico</a>
+      </div>
+      <p class="cta-final__note">Atendimento consultivo, sem compromisso.</p>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__col footer__brand">
+      <!-- Logo oficial da BMS Service — versão branca (extraída do site atual) -->
+      <a href="#topo" class="logo logo--footer" aria-label="BMS Service - voltar ao topo">
+        <img src="assets/img/logo-bms-branco.png" alt="BMS Service" loading="lazy" width="651" height="220" class="logo__img logo__img--footer">
+      </a>
+      <p class="footer__tagline">
+        Tecnologia que sustenta a operação — da infraestrutura física à inteligência digital.
+      </p>
+    </div>
+
+    <nav class="footer__col" aria-label="Links de navegação do rodapé">
+      <h3 class="footer__heading">Navegação</h3>
+      <ul class="footer__links">
+        <li><a href="#solucoes">Soluções</a></li>
+        <li><a href="#metodologia">Metodologia</a></li>
+        <li><a href="#projetos">Projetos</a></li>
+        <li><a href="#software-ia">Software e IA</a></li>
+        <li><a href="#cases">Cases</a></li>
+        <li><a href="#depoimentos">Depoimentos</a></li>
+      </ul>
+    </nav>
+
+    <div class="footer__col">
+      <h3 class="footer__heading">Contato</h3>
+      <ul class="footer__links">
+        <li><a href="tel:+552130400005">(21) 3040-0005</a></li>
+        <li><a href="https://wa.me/552130400005" target="_blank" rel="noopener">WhatsApp: (21) 3040-0005</a></li>
+        <li><a href="mailto:comercial@bmsservice.com.br">comercial@bmsservice.com.br</a></li>
+      </ul>
+    </div>
+
+    <div class="footer__col">
+      <h3 class="footer__heading">Endereço</h3>
+      <address class="footer__address">
+        Av. das Américas, 19005<br>
+        Barra da Tijuca — Rio de Janeiro/RJ
+      </address>
+      <ul class="footer__social">
+        <li>
+          <a href="https://www.instagram.com/bmsservice.oficial/" target="_blank" rel="noopener" aria-label="Instagram da BMS Service">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2-.1-1.3-.1-1.7-.1-4.9s0-3.6.1-4.9c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4 1.3-.1 1.7-.1 4.9-.1zm0 1.8c-3.1 0-3.5 0-4.8.1-1.1.1-1.7.2-2.1.4-.5.2-.9.4-1.2.8-.4.4-.6.7-.8 1.2-.2.4-.3 1-.4 2.1-.1 1.3-.1 1.7-.1 4.8s0 3.5.1 4.8c.1 1.1.2 1.7.4 2.1.2.5.4.9.8 1.2.4.4.7.6 1.2.8.4.2 1 .3 2.1.4 1.3.1 1.7.1 4.8.1s3.5 0 4.8-.1c1.1-.1 1.7-.2 2.1-.4.5-.2.9-.4 1.2-.8.4-.4.6-.7.8-1.2.2-.4.3-1 .4-2.1.1-1.3.1-1.7.1-4.8s0-3.5-.1-4.8c-.1-1.1-.2-1.7-.4-2.1-.2-.5-.4-.9-.8-1.2-.4-.4-.7-.6-1.2-.8-.4-.2-1-.3-2.1-.4-1.3-.1-1.7-.1-4.8-.1zm0 3.1a4.9 4.9 0 1 1 0 9.8 4.9 4.9 0 0 1 0-9.8zm0 1.8a3.1 3.1 0 1 0 0 6.2 3.1 3.1 0 0 0 0-6.2zm5.1-3.1a1.1 1.1 0 1 1 0 2.3 1.1 1.1 0 0 1 0-2.3z"/></svg>
+            <span>@bmsservice.oficial</span>
+          </a>
+        </li>
+        <!-- TODO: adicionar outras redes (LinkedIn, YouTube etc.) quando os perfis oficiais forem informados -->
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer__bottom">
+    <div class="container">
+      <p>&copy; <span id="ano-atual">2026</span> BMS Service — CNPJ 25.286.560/0001-85. Todos os direitos reservados.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Botão flutuante de WhatsApp -->
+<a href="https://wa.me/552130400005?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20BMS%20Service."
+   class="whatsapp-float" target="_blank" rel="noopener" aria-label="Conversar com a BMS Service pelo WhatsApp">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M12 2a9.9 9.9 0 0 0-8.5 15.1L2 22l5-1.4A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.3-.6.8-.8 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.4-3c-.3-.4 0-.5.1-.7l.4-.5c.1-.2.1-.3.2-.5v-.5c0-.1-.5-1.4-.7-1.9-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 2.9 4.6 4 .6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2l-.4-.3z"/>
+  </svg>
+</a>
+
+<script src="js/main.js" defer></script>
+
+<!-- ============================================================
+     CAMADA DE MOVIMENTO v2 (Fase 1)
+     Libs via CDN com defer (ordem de execução garantida) + motion.js.
+     Se o CDN falhar, o site continua funcional: main.js segue ativo e o
+     conteúdo permanece visível em seu estado final (degradação segura).
+     ============================================================ -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js" defer></script>
+<script src="js/motion.js" defer></script>
+</body>
+</html>
