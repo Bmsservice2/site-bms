@@ -1633,3 +1633,5 @@ html.lenis, html.lenis body { height: auto; }
   .coverflow.is-ready .coverflow__arrow--prev { left: calc(50% - 54px); }
   .coverflow.is-ready .coverflow__arrow--next { right: calc(50% - 54px); }
 }
+/* Setas nas pontas do carrossel (01 e 05): ficam apagadas */
+.coverflow.is-ready .coverflow__arrow:disabled { opacity: 0.35; cursor: default; pointer-events: none; }
