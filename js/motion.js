@@ -494,8 +494,8 @@
       var n = items.length;
       if (n < 2) { return; }
 
-      // Carrossel LINEAR (sem dar a volta): abre no VIDEO 01 em destaque,
-      // com 02 e 03 à direita; avançar segue 01 → 02 → 03 → 04 → 05.
+      // Carrossel circular: abre no VIDEO 01 em destaque e avança
+      // 01 → 02 → 03 → 04 → 05 → 01 (do último, a seta volta ao primeiro).
       var active = 0;
       var step = 300;
       var dragged = false;
@@ -507,6 +507,8 @@
       function layout() {
         items.forEach(function (item, i) {
           var o = i - active;
+          if (o > n / 2) { o -= n; }
+          if (o < -n / 2) { o += n; }
           var abs = Math.abs(o);
           var visible = abs <= 2;
           var scale = abs === 0 ? 1 : (abs === 1 ? 0.8 : 0.62);
@@ -521,8 +523,6 @@
           item.style.pointerEvents = visible ? "auto" : "none";
           item.setAttribute("aria-hidden", abs === 0 ? "false" : "true");
           item.classList.toggle("is-active", abs === 0);
-          if (prev) { prev.disabled = active === 0; }
-          if (next) { next.disabled = active === n - 1; }
           // pausa vídeos que saem do centro
           if (abs !== 0) { resetVideo(item); } // sai do centro: pausa e volta ao botão de play
         });
@@ -537,11 +537,7 @@
         if (b) { b.hidden = false; }
       }
 
-      function go(dir) {
-        var nx = active + dir;
-        if (nx < 0 || nx > n - 1) { return; } // não dá a volta: para no 01 e no 05
-        active = nx; layout();
-      }
+      function go(dir) { active = (active + dir + n) % n; layout(); }
       function setActive(i) { active = ((i % n) + n) % n; layout(); }
 
       var prev = root.querySelector(".coverflow__arrow--prev");
