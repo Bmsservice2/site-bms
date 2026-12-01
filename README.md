@@ -15,7 +15,7 @@ da pasta `site/` em qualquer hospedagem (ou abrir `index.html` no navegador).
 
 Header fixo · Hero com vídeo institucional (placeholder) · Quem é a BMS · Três níveis de
 atuação · Metodologia BMS (4 pilares, PMEs) · Projetos corporativos (médias/grandes) ·
-Software e IA · Dores e soluções · Cases · Depoimentos (placeholders de vídeo) ·
+Software e IA · Dores e soluções · Cases · Depoimentos (5 vídeos de clientes em carrossel coverflow) ·
 CTA final · Footer · Botão flutuante de WhatsApp.
 
 ## Material real já integrado
@@ -32,7 +32,7 @@ CTA final · Footer · Botão flutuante de WhatsApp.
 
 1. **Logo em alta resolução/SVG** — as versões atuais vieram do site (280px e 651px); para retina/impressão, ideal receber o arquivo fonte.
 2. **Vídeo institucional novo** — o hero já roda o vídeo atual do YouTube; quando houver produção nova, trocar o ID no iframe.
-3. **Vídeos de depoimentos** (3 a 6) — substituir os placeholders da seção Depoimentos.
+3. ~~**Vídeos de depoimentos**~~ — feito: 5 vídeos (Edson/Grupo Irko, Rafael Machado/Pronep, João Branco/Clínica HE, Raphael Felix/Infotec, Dr. Thales Arruda/Método E21) em `assets/video/depoimentos/`, comprimidos para web (MP4 H.264 720p + pôster).
 4. **Logos oficiais dos clientes** para a faixa monocromática (hoje são wordmarks em texto; trocar por SVG/PNG com `filter: grayscale` — instruções no comentário da seção).
 5. **Validar o card do case Roche** — usa a foto "GE Energy" do site atual (comentário `TODO` no código).
 6. **Dados complementares dos cases** PRONEP, IRKO e ACRJ (números validados, escopo, resultados).

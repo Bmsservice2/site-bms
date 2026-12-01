@@ -1568,3 +1568,46 @@ html.lenis, html.lenis body { height: auto; }
 }
 .coverflow.is-ready .coverflow__arrow--prev { left: 8px; }
 .coverflow.is-ready .coverflow__arrow--next { right: 8px; }
+
+/* ---------- Depoimentos — vídeos reais (substituem os placeholders) ---------- */
+.testimonial-video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--radius);
+  background: var(--navy);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+.testimonial-caption {
+  margin: 10px 0 0;
+  text-align: center;
+  font-family: var(--font-titulo);
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--navy);
+}
+.testimonial-caption span {
+  margin-left: 6px;
+  font-family: var(--font-texto);
+  font-weight: 500;
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--azul-royal);
+}
+.coverflow.is-ready { height: 400px; }
+.coverflow.is-ready .coverflow__item .testimonial-video { transition: box-shadow 0.4s var(--ease); }
+.coverflow.is-ready .coverflow__item.is-active .testimonial-video {
+  box-shadow: 0 24px 60px rgba(11, 27, 61, 0.35);
+}
+/* Laterais: o clique traz o vídeo para o centro em vez de dar play */
+.coverflow.is-ready .coverflow__item:not(.is-active) .testimonial-video { pointer-events: none; }
+/* Mobile: setas abaixo do vídeo para não cobrir play/volume */
+@media (max-width: 640px) {
+  .coverflow.is-ready { height: 420px; }
+  .coverflow.is-ready .coverflow__arrow { top: auto; bottom: 8px; transform: none; width: 44px; height: 44px; }
+  .coverflow.is-ready .coverflow__arrow:hover { transform: scale(1.06); }
+  .coverflow.is-ready .coverflow__arrow--prev { left: calc(50% - 54px); }
+  .coverflow.is-ready .coverflow__arrow--next { right: calc(50% - 54px); }
+}

@@ -493,7 +493,7 @@
       var n = items.length;
       if (n < 2) { return; }
 
-      var active = Math.floor(n / 2);
+      var active = 0; // começa no VIDEO 01 (ordem do marketing)
       var step = 300;
       var dragged = false;
       var startX = null;
@@ -520,6 +520,12 @@
           item.style.pointerEvents = visible ? "auto" : "none";
           item.setAttribute("aria-hidden", abs === 0 ? "false" : "true");
           item.classList.toggle("is-active", abs === 0);
+          // pausa vídeos que saem do centro
+          var v = item.querySelector("video");
+          if (v) {
+            v.controls = abs === 0; // só o vídeo central mostra controles
+            if (abs !== 0 && !v.paused) { v.pause(); }
+          }
         });
       }
 
@@ -536,12 +542,17 @@
       });
 
       root.addEventListener("keydown", function (e) {
+        if (e.target && e.target.tagName === "VIDEO") { return; }
         if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); }
         else if (e.key === "ArrowRight") { e.preventDefault(); go(1); }
       });
 
       // arraste / swipe
-      root.addEventListener("pointerdown", function (e) { startX = e.clientX; dragged = false; });
+      root.addEventListener("pointerdown", function (e) {
+        // não interpreta como arraste quando o usuário mexe nos controles do vídeo
+        if (e.target && e.target.tagName === "VIDEO") { startX = null; return; }
+        startX = e.clientX; dragged = false;
+      });
       window.addEventListener("pointermove", function (e) {
         if (startX !== null && Math.abs(e.clientX - startX) > 8) { dragged = true; }
       });

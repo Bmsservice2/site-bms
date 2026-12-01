@@ -560,7 +560,7 @@
   </section>
 
   <!-- ============================================================
-       DEPOIMENTOS — grid preparado para 3 a 6 vídeos futuros
+       DEPOIMENTOS — 5 vídeos de clientes em carrossel coverflow
        ============================================================ -->
   <section class="section section--gray testimonials" id="depoimentos" aria-labelledby="depoimentos-titulo">
     <div class="container">
@@ -568,52 +568,53 @@
       <h2 id="depoimentos-titulo" class="section__title">Quem trabalha com a BMS, recomenda</h2>
 
       <!-- Carrossel "coverflow": o vídeo central cresce e os demais recuam
-           em 3D pelos lados (como um círculo). Serão 5 depoimentos.
-           TODO: substituir cada .video-placeholder pelo embed/<video> do
-           depoimento quando os vídeos existirem. O JS (js/motion.js) ativa o
-           modo carrossel; sem JS/movimento reduzido, vira um grid simples. -->
+           em 3D pelos lados (como um círculo). 5 depoimentos, na ordem
+           enviada pelo marketing (VIDEO 01 a 05). Vídeos comprimidos para web
+           em assets/video/depoimentos/ (MP4 H.264 + pôster JPG). O JS
+           (js/motion.js) ativa o modo carrossel e pausa o vídeo ao trocar de
+           slide; sem JS/movimento reduzido, vira um grid simples. -->
       <div class="coverflow" tabindex="0" aria-roledescription="carrossel" aria-label="Depoimentos em vídeo de clientes">
         <div class="coverflow__stage">
-          <div class="coverflow__item">
-            <div class="video-placeholder" role="img" aria-label="Espaço reservado para vídeo de depoimento de cliente">
-              <div class="video-placeholder__icon" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 5v14l11-7L8 5z" fill="currentColor"/></svg>
-              </div>
-              <p class="video-placeholder__text">Depoimentos de clientes<span>vídeos em breve</span></p>
-            </div>
-          </div>
-          <div class="coverflow__item">
-            <div class="video-placeholder" role="img" aria-label="Espaço reservado para vídeo de depoimento de cliente">
-              <div class="video-placeholder__icon" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 5v14l11-7L8 5z" fill="currentColor"/></svg>
-              </div>
-              <p class="video-placeholder__text">Depoimentos de clientes<span>vídeos em breve</span></p>
-            </div>
-          </div>
-          <div class="coverflow__item">
-            <div class="video-placeholder" role="img" aria-label="Espaço reservado para vídeo de depoimento de cliente">
-              <div class="video-placeholder__icon" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 5v14l11-7L8 5z" fill="currentColor"/></svg>
-              </div>
-              <p class="video-placeholder__text">Depoimentos de clientes<span>vídeos em breve</span></p>
-            </div>
-          </div>
-          <div class="coverflow__item">
-            <div class="video-placeholder" role="img" aria-label="Espaço reservado para vídeo de depoimento de cliente">
-              <div class="video-placeholder__icon" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 5v14l11-7L8 5z" fill="currentColor"/></svg>
-              </div>
-              <p class="video-placeholder__text">Depoimentos de clientes<span>vídeos em breve</span></p>
-            </div>
-          </div>
-          <div class="coverflow__item">
-            <div class="video-placeholder" role="img" aria-label="Espaço reservado para vídeo de depoimento de cliente">
-              <div class="video-placeholder__icon" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 5v14l11-7L8 5z" fill="currentColor"/></svg>
-              </div>
-              <p class="video-placeholder__text">Depoimentos de clientes<span>vídeos em breve</span></p>
-            </div>
-          </div>
+          <figure class="coverflow__item">
+            <video class="testimonial-video" controls playsinline preload="none"
+                   poster="assets/video/depoimentos/depoimento-01.jpg"
+                   aria-label="Depoimento em vídeo: Edson — Grupo Irko">
+              <source src="assets/video/depoimentos/depoimento-01.mp4" type="video/mp4">
+            </video>
+            <figcaption class="testimonial-caption">Edson<span>Grupo Irko</span></figcaption>
+          </figure>
+          <figure class="coverflow__item">
+            <video class="testimonial-video" controls playsinline preload="none"
+                   poster="assets/video/depoimentos/depoimento-02.jpg"
+                   aria-label="Depoimento em vídeo: Rafael Machado — Pronep Life Care">
+              <source src="assets/video/depoimentos/depoimento-02.mp4" type="video/mp4">
+            </video>
+            <figcaption class="testimonial-caption">Rafael Machado<span>Pronep Life Care</span></figcaption>
+          </figure>
+          <figure class="coverflow__item">
+            <video class="testimonial-video" controls playsinline preload="none"
+                   poster="assets/video/depoimentos/depoimento-03.jpg"
+                   aria-label="Depoimento em vídeo: João Branco — Clínica HE">
+              <source src="assets/video/depoimentos/depoimento-03.mp4" type="video/mp4">
+            </video>
+            <figcaption class="testimonial-caption">João Branco<span>Clínica HE</span></figcaption>
+          </figure>
+          <figure class="coverflow__item">
+            <video class="testimonial-video" controls playsinline preload="none"
+                   poster="assets/video/depoimentos/depoimento-04.jpg"
+                   aria-label="Depoimento em vídeo: Raphael Felix — Infotec Brasil">
+              <source src="assets/video/depoimentos/depoimento-04.mp4" type="video/mp4">
+            </video>
+            <figcaption class="testimonial-caption">Raphael Felix<span>Infotec Brasil</span></figcaption>
+          </figure>
+          <figure class="coverflow__item">
+            <video class="testimonial-video" controls playsinline preload="none"
+                   poster="assets/video/depoimentos/depoimento-05.jpg"
+                   aria-label="Depoimento em vídeo: Dr. Thales Arruda — Método E21">
+              <source src="assets/video/depoimentos/depoimento-05.mp4" type="video/mp4">
+            </video>
+            <figcaption class="testimonial-caption">Dr. Thales Arruda<span>Método E21</span></figcaption>
+          </figure>
         </div>
         <button type="button" class="coverflow__arrow coverflow__arrow--prev" aria-label="Depoimento anterior">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
