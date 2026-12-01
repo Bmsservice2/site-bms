@@ -493,7 +493,9 @@
       var n = items.length;
       if (n < 2) { return; }
 
-      var active = 0; // começa no VIDEO 01 (ordem do marketing)
+      // começa no centro (VIDEO 03) para os 5 aparecerem da esquerda para a
+      // direita na ordem do marketing: 01, 02, 03, 04, 05
+      var active = Math.floor(n / 2);
       var step = 300;
       var dragged = false;
       var startX = null;
@@ -521,12 +523,17 @@
           item.setAttribute("aria-hidden", abs === 0 ? "false" : "true");
           item.classList.toggle("is-active", abs === 0);
           // pausa vídeos que saem do centro
-          var v = item.querySelector("video");
-          if (v) {
-            v.controls = abs === 0; // só o vídeo central mostra controles
-            if (abs !== 0 && !v.paused) { v.pause(); }
-          }
+          if (abs !== 0) { resetVideo(item); } // sai do centro: pausa e volta ao botão de play
         });
+      }
+
+      function resetVideo(item) {
+        var v = item.querySelector("video");
+        var b = item.querySelector(".testimonial-play");
+        if (!v) { return; }
+        if (!v.paused) { v.pause(); }
+        v.controls = false;
+        if (b) { b.hidden = false; }
       }
 
       function go(dir) { active = (active + dir + n) % n; layout(); }
@@ -536,6 +543,21 @@
       var next = root.querySelector(".coverflow__arrow--next");
       if (prev) { prev.addEventListener("click", function () { go(-1); }); }
       if (next) { next.addEventListener("click", function () { go(1); }); }
+
+      // botão de play próprio: só então liga os controles nativos
+      items.forEach(function (item) {
+        var v = item.querySelector("video");
+        var b = item.querySelector(".testimonial-play");
+        if (!v || !b) { return; }
+        b.addEventListener("click", function (e) {
+          if (!item.classList.contains("is-active")) { return; }
+          e.stopPropagation();
+          b.hidden = true;
+          v.controls = true;
+          v.play();
+        });
+        v.addEventListener("ended", function () { resetVideo(item); });
+      });
 
       items.forEach(function (item, i) {
         item.addEventListener("click", function () { if (!dragged && i !== active) { setActive(i); } });
@@ -571,6 +593,7 @@
 
       // Primeiro posicionamento instantâneo (sem "fly-in" no carregamento);
       // depois religa a transição para as navegações animarem.
+      items.forEach(resetVideo); // todos começam sem controles nativos, com o botão de play
       items.forEach(function (it) { it.style.transition = "none"; });
       measure();
       layout();

@@ -569,51 +569,76 @@
 
       <!-- Carrossel "coverflow": o vídeo central cresce e os demais recuam
            em 3D pelos lados (como um círculo). 5 depoimentos, na ordem
-           enviada pelo marketing (VIDEO 01 a 05). Vídeos comprimidos para web
+           enviada pelo marketing (VIDEO 01 a 05, da esquerda para a direita; o 03 abre no centro). Vídeos comprimidos para web
            em assets/video/depoimentos/ (MP4 H.264 + pôster JPG). O JS
            (js/motion.js) ativa o modo carrossel e pausa o vídeo ao trocar de
            slide; sem JS/movimento reduzido, vira um grid simples. -->
       <div class="coverflow" tabindex="0" aria-roledescription="carrossel" aria-label="Depoimentos em vídeo de clientes">
         <div class="coverflow__stage">
           <figure class="coverflow__item">
+            <div class="testimonial-media">
             <video class="testimonial-video" controls playsinline preload="none"
                    poster="assets/video/depoimentos/depoimento-01.jpg"
-                   aria-label="Depoimento em vídeo: Edson — Grupo Irko">
+                   aria-label="Depoimento em vídeo: Edson Teixer - Irko">
               <source src="assets/video/depoimentos/depoimento-01.mp4" type="video/mp4">
             </video>
-            <figcaption class="testimonial-caption">Edson<span>Grupo Irko</span></figcaption>
+            <button type="button" class="testimonial-play" aria-label="Reproduzir depoimento">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 5v14l11-7L8 5z" fill="currentColor"/></svg>
+            </button>
+            </div>
+            <figcaption class="testimonial-caption">Edson Teixer <span>- Irko</span></figcaption>
           </figure>
           <figure class="coverflow__item">
+            <div class="testimonial-media">
             <video class="testimonial-video" controls playsinline preload="none"
                    poster="assets/video/depoimentos/depoimento-02.jpg"
-                   aria-label="Depoimento em vídeo: Rafael Machado — Pronep Life Care">
+                   aria-label="Depoimento em vídeo: Rafael Machado - Pronep Life Care">
               <source src="assets/video/depoimentos/depoimento-02.mp4" type="video/mp4">
             </video>
-            <figcaption class="testimonial-caption">Rafael Machado<span>Pronep Life Care</span></figcaption>
+            <button type="button" class="testimonial-play" aria-label="Reproduzir depoimento">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 5v14l11-7L8 5z" fill="currentColor"/></svg>
+            </button>
+            </div>
+            <figcaption class="testimonial-caption">Rafael Machado <span>- Pronep Life Care</span></figcaption>
           </figure>
           <figure class="coverflow__item">
+            <div class="testimonial-media">
             <video class="testimonial-video" controls playsinline preload="none"
                    poster="assets/video/depoimentos/depoimento-03.jpg"
-                   aria-label="Depoimento em vídeo: João Branco — Clínica HE">
+                   aria-label="Depoimento em vídeo: Dr. João Branco - Clínica HE">
               <source src="assets/video/depoimentos/depoimento-03.mp4" type="video/mp4">
             </video>
-            <figcaption class="testimonial-caption">João Branco<span>Clínica HE</span></figcaption>
+            <button type="button" class="testimonial-play" aria-label="Reproduzir depoimento">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 5v14l11-7L8 5z" fill="currentColor"/></svg>
+            </button>
+            </div>
+            <figcaption class="testimonial-caption">Dr. João Branco <span>- Clínica HE</span></figcaption>
           </figure>
           <figure class="coverflow__item">
+            <div class="testimonial-media">
             <video class="testimonial-video" controls playsinline preload="none"
                    poster="assets/video/depoimentos/depoimento-04.jpg"
-                   aria-label="Depoimento em vídeo: Raphael Felix — Infotec Brasil">
+                   aria-label="Depoimento em vídeo: Raphael Felix - Infotec Brasil">
               <source src="assets/video/depoimentos/depoimento-04.mp4" type="video/mp4">
             </video>
-            <figcaption class="testimonial-caption">Raphael Felix<span>Infotec Brasil</span></figcaption>
+            <button type="button" class="testimonial-play" aria-label="Reproduzir depoimento">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 5v14l11-7L8 5z" fill="currentColor"/></svg>
+            </button>
+            </div>
+            <figcaption class="testimonial-caption">Raphael Felix <span>- Infotec Brasil</span></figcaption>
           </figure>
           <figure class="coverflow__item">
+            <div class="testimonial-media">
             <video class="testimonial-video" controls playsinline preload="none"
                    poster="assets/video/depoimentos/depoimento-05.jpg"
-                   aria-label="Depoimento em vídeo: Dr. Thales Arruda — Método E21">
+                   aria-label="Depoimento em vídeo: Dr. Thales Arruda - Método E21">
               <source src="assets/video/depoimentos/depoimento-05.mp4" type="video/mp4">
             </video>
-            <figcaption class="testimonial-caption">Dr. Thales Arruda<span>Método E21</span></figcaption>
+            <button type="button" class="testimonial-play" aria-label="Reproduzir depoimento">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 5v14l11-7L8 5z" fill="currentColor"/></svg>
+            </button>
+            </div>
+            <figcaption class="testimonial-caption">Dr. Thales Arruda <span>- Método E21</span></figcaption>
           </figure>
         </div>
         <button type="button" class="coverflow__arrow coverflow__arrow--prev" aria-label="Depoimento anterior">

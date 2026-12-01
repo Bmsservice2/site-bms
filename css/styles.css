@@ -1588,14 +1588,36 @@ html.lenis, html.lenis body { height: auto; }
   color: var(--navy);
 }
 .testimonial-caption span {
-  margin-left: 6px;
   font-family: var(--font-texto);
   font-weight: 500;
-  font-size: 0.8rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   color: var(--azul-royal);
 }
+/* Botão de play próprio: substitui a camada nativa do navegador (que no
+   Firefox clareia o vídeo pausado). Os controles nativos só aparecem
+   depois que o vídeo começa a tocar. */
+.testimonial-media { position: relative; }
+.testimonial-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  padding: 0 0 0 4px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--verde);
+  color: var(--branco);
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(11, 27, 61, 0.35);
+  transition: transform 0.2s var(--ease), background 0.2s var(--ease);
+}
+.testimonial-play:hover { transform: translate(-50%, -50%) scale(1.08); }
+.testimonial-play[hidden],
+.coverflow:not(.is-ready) .testimonial-play { display: none; }
+.coverflow.is-ready .coverflow__item:not(.is-active) .testimonial-play { opacity: 0; pointer-events: none; }
 .coverflow.is-ready { height: 400px; }
 .coverflow.is-ready .coverflow__item .testimonial-video { transition: box-shadow 0.4s var(--ease); }
 .coverflow.is-ready .coverflow__item.is-active .testimonial-video {
