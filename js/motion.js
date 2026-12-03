@@ -494,9 +494,9 @@
       var n = items.length;
       if (n < 2) { return; }
 
-      // Carrossel circular: abre no VIDEO 01 em destaque e avança
+      // Carrossel circular: abre no VIDEO 03 no centro (01 a 05 da esquerda p/ direita) e avança
       // 01 → 02 → 03 → 04 → 05 → 01 (do último, a seta volta ao primeiro).
-      var active = 0;
+      var active = Math.floor(n / 2);
       var step = 300;
       var dragged = false;
       var startX = null;
